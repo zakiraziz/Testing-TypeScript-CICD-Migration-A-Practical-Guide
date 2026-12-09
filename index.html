@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta
+      name="description"
+      content="A small task tracker that saves your tasks in this browser."
+    />
+    <meta name="color-scheme" content="light" />
+    <title>My Tasks | A private, local task tracker</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <main class="app" id="main-content">
+      <nav class="app-nav" aria-label="Page navigation">
+        <a class="brand" href="#main-content" aria-label="My Tasks home">
+          <span class="brand-mark" aria-hidden="true">✓</span>
+          <span>My Tasks</span>
+        </a>
+        <div class="nav-links">
+          <a href="#new-task">Add task</a>
+          <a href="#task-list-section">View tasks</a>
+        </div>
+      </nav>
+
+      <header class="page-header">
+        <p class="eyebrow">A simple, private task list</p>
+        <h1>My tasks</h1>
+        <p class="intro">
+          Focus on what matters. Tasks stay private in this browser, with no account or ads.
+        </p>
+        <div class="trust-row" aria-label="App benefits">
+          <span>Fast</span>
+          <span>Private</span>
+          <span>No ads</span>
+        </div>
+      </header>
+
+      <form id="task-form" class="task-form" aria-labelledby="new-task-heading">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Create</p>
+            <h2 id="new-task-heading">Add a new task</h2>
+          </div>
+          <span class="keyboard-hint" aria-label="Keyboard shortcut: Enter to add">
+            Enter ↵
+          </span>
+        </div>
+        <label id="new-task" for="task-input">Task title</label>
+        <div class="form-row">
+          <input
+            id="task-input"
+            name="title"
+            type="text"
+            maxlength="120"
+            autocomplete="off"
+            placeholder="e.g. Review this week's plan"
+            required
+          />
+          <button type="submit">Add task</button>
+        </div>
+        <div class="task-options">
+          <label>
+            Priority
+            <select id="task-priority" aria-label="Task priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+          <label>
+            Due date
+            <input id="task-due-date" type="date" aria-label="Task due date" />
+          </label>
+        </div>
+      </form>
+
+      <p id="notice" class="notice" role="status" aria-live="polite"></p>
+
+      <section class="task-panel" id="task-list-section" aria-labelledby="task-list-heading">
+        <div class="section-heading list-heading">
+          <div>
+            <p class="section-kicker">Organize</p>
+            <h2 id="task-list-heading">Your tasks</h2>
+          </div>
+        </div>
+
+        <label class="search-label" for="task-search">Search tasks</label>
+        <div class="search-wrap">
+          <span aria-hidden="true">⌕</span>
+          <input
+            id="task-search"
+            class="search-input"
+            type="search"
+            placeholder="Search by title"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="task-toolbar">
+          <div class="filters" role="group" aria-label="Filter tasks">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="active" aria-pressed="false">Active</button>
+            <button type="button" data-filter="completed" aria-pressed="false">
+              Completed
+            </button>
+          </div>
+          <button id="clear-completed" class="clear-button" type="button" disabled>
+            Clear completed
+          </button>
+        </div>
+
+        <p id="task-summary" class="task-summary" aria-live="polite"></p>
+        <ul id="task-list" class="task-list" aria-label="Tasks"></ul>
+        <p id="empty-state" class="empty-state"></p>
+      </section>
+
+      <footer class="app-footer">
+        <p><strong>Local and private.</strong> Your tasks are saved only in this browser.</p>
+        <a href="#main-content">Back to top</a>
+      </footer>
+
+      <noscript>
+        <p class="noscript-message">
+          JavaScript is required to add and manage tasks. No task data is sent to a server.
+        </p>
+      </noscript>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
