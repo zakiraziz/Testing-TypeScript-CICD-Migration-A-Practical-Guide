@@ -58,9 +58,11 @@ secrets in GitHub under **Settings → Secrets and variables → Actions**:
 - `NETLIFY_AUTH_TOKEN`: a Netlify personal access token.
 - `NETLIFY_SITE_ID`: the target site's API ID.
 
-The workflow fails with a clear message if either secret is missing. For
-deployments triggered independently by a hosting provider, require the CI
-status check in branch protection so failed checks block merges.
+The deploy job is skipped until both secrets are configured, so the test
+pipeline remains usable before deployment credentials exist. Once both secrets
+are set, the main-branch deployment runs automatically. For deployments
+triggered independently by a hosting provider, require the CI status check in
+branch protection so failed checks block merges.
 
 ## TypeScript migration notes
 
