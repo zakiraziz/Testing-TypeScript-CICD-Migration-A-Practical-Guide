@@ -1,5 +1,7 @@
 # TypeScript Testing Starter: Task Tracker
 
+![CI](https://github.com/zakiraziz/Testing-TypeScript-CICD-Migration-A-Practical-Guide/actions/workflows/ci.yml/badge.svg?branch=main)
+
 A browser-based task tracker demonstrating strict TypeScript, unit and
 end-to-end testing, a core-logic coverage gate, and a GitHub Actions workflow.
 Add tasks with priorities and due dates, edit their details, search by title,
@@ -59,14 +61,6 @@ secrets in GitHub under **Settings → Secrets and variables → Actions**:
 The workflow fails with a clear message if either secret is missing. For
 deployments triggered independently by a hosting provider, require the CI
 status check in branch protection so failed checks block merges.
-
-The badge below is a template, not a live badge yet. Replace `<user>/<repo>`
-with the GitHub owner and repository, then place the Markdown at the top of
-this README:
-
-```md
-![CI](https://github.com/<user>/<repo>/actions/workflows/ci.yml/badge.svg)
-```
 
 ## TypeScript migration notes
 
